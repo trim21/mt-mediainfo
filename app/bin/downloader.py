@@ -2,6 +2,7 @@ import contextlib
 import dataclasses
 import enum
 import io
+import json
 import os.path
 import shutil
 import sqlite3
@@ -743,6 +744,21 @@ class Downloader:
         )
         return completed, min_eta
 
+    def __job_debug_info(self, torrent: Torrent) -> str:
+        if self.config.disable_debug_info:
+            if not torrent.tracker_errors:
+                return ""
+            return json.dumps(torrent.tracker_errors, indent=2, ensure_ascii=False)
+
+        try:
+            debug: object = json.loads(self.client.torrent_debug_info(torrent.hash))
+        except json.JSONDecodeError as e:
+            debug = repr(e)
+        if not isinstance(debug, dict):
+            debug = {"debug": debug}
+        debug.update(torrent.tracker_errors)
+        return json.dumps(debug, indent=2, ensure_ascii=False)
+
     def __batch_update_downloading(self, torrents: list[Torrent], now: datetime) -> float:
         """Batch update job progress and track download progress locally.
 
@@ -767,9 +783,7 @@ class Downloader:
 
         # Fetched before opening the connection: each call is a HTTP request
         # and must not hold a pooled connection while the pipeline is idle.
-        debug_by_hash: dict[str, str] = {}
-        if not self.config.disable_debug_info:
-            debug_by_hash = {t.hash: self.client.torrent_debug_info(t.hash) for t in torrents}
+        debug_by_hash: dict[str, str] = {t.hash: self.__job_debug_info(t) for t in torrents}
 
         with self.db.connection() as conn, conn.pipeline():
             for t in torrents:
@@ -940,10 +954,7 @@ class Downloader:
                 return
             self._mediainfo_cache[t.hash] = (media_info, hard_code_subtitle)
 
-        if self.config.disable_debug_info:
-            debug_info = ""
-        else:
-            debug_info = self.client.torrent_debug_info(t.hash)
+        debug_info = self.__job_debug_info(t)
 
         with (
             self.db.connection() as conn,

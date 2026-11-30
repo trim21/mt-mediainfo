@@ -35,6 +35,7 @@ class Torrent:
     size: int
 
     tags: frozenset[str]
+    tracker_errors: dict[str, str]
     dlspeed: int = 0
     error_message: str = ""
 
