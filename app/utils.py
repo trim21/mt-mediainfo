@@ -160,15 +160,6 @@ def set_torrent_comment(content: bytes, comment: str) -> bytes:
     return bencode(data)
 
 
-def set_torrent_trackers(content: bytes, tracker_url: str) -> bytes:
-    data = bdecode(content)
-    encoded = tracker_url.encode()
-    data[b"announce"] = encoded
-    if b"announce-list" in data:
-        data[b"announce-list"] = [[encoded]]
-    return bencode(data)
-
-
 def dedupe[J: Hashable](seq: list[J]) -> list[J]:
     return list(dict.fromkeys(seq))
 
