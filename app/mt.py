@@ -2,8 +2,8 @@ import dataclasses
 import time
 from typing import Any, Final, Self
 
-import httpcore
-import httpx
+import httpcore2
+import httpx2
 
 from app.config import ScrapeConfig, load_scrape_config
 from app.utils import parse_obj
@@ -31,12 +31,12 @@ network_errors: Final = (
 
 httpx_network_errors: Final = (
     *network_errors,
-    httpcore.TimeoutException,
-    httpx.NetworkError,
-    httpx.TransportError,
-    httpx.TimeoutException,
-    httpx.ConnectTimeout,
-    httpx.PoolTimeout,
+    httpcore2.TimeoutException,
+    httpx2.NetworkError,
+    httpx2.TransportError,
+    httpx2.TimeoutException,
+    httpx2.ConnectTimeout,
+    httpx2.PoolTimeout,
 )
 
 
@@ -45,12 +45,12 @@ class TorrentFileError(Exception):
 
 
 class MTeamAPI:
-    _httpx: httpx.Client
+    _httpx: httpx2.Client
 
     __slots__ = ("_httpx",)
 
     def __init__(self, c: ScrapeConfig) -> None:
-        self._httpx = httpx.Client(
+        self._httpx = httpx2.Client(
             timeout=60,
             proxy=c.http_proxy or None,
             headers={"x-api-key": c.mt_token},
@@ -74,9 +74,9 @@ class MTeamAPI:
         for attempt in range(4):
             try:
                 rr = self._httpx.get(url, follow_redirects=True).raise_for_status()
-            except httpx.TooManyRedirects:
+            except httpx2.TooManyRedirects:
                 raise TorrentFileError
-            except (httpx.HTTPStatusError, *httpx_network_errors):
+            except (httpx2.HTTPStatusError, *httpx_network_errors):
                 if attempt == 3:
                     raise
                 time.sleep(2**attempt)
