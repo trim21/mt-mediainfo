@@ -8,14 +8,14 @@ dependencies = [
   'rich==15.0.0',
   'xxhash==4.1.0',
   'click==8.5.1',
-  'pydantic==2.14.3',
-  'httpx==0.28.1',
+  'pydantic==2.14.4',
+  'httpx==0.29.0',
   'bencode2==0.3.38',
   'yarl==1.25.1',
   'psycopg[binary,pool]==3.3.9',
-  'durationpy==0.11',
-  'fastapi==0.163.1',
-  'uvicorn==0.54.0',
+  'durationpy==0.12',
+  'fastapi==0.165.0',
+  'uvicorn==0.55.0',
   'rapidocr-onnxruntime==1.4.4',
   'jinja2==3.1.6',
   'tzdata==2026.6',
@@ -30,14 +30,14 @@ dependencies = [
   "botocore==1.44.16",
   "boto3==1.44.16",
   "mypy-boto3-s3==1.44.14",
-  "neptune-sdk==0.0.1.dev1042",
+  "neptune-sdk==0.0.1.dev1064",
 ]
 
 [dependency-groups]
 dev = [
   "asyncpg-stubs==0.32.0",
   "pytest==9.2.0",
-  "ty==0.0.96",
+  "ty==0.0.115",
   "types-regex==2026.11.25.20261127",
 ]
 
