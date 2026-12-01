@@ -57,7 +57,12 @@ from app.torrent import (
     bdmv_disc_path,
 )
 from app.torrent_store import TorrentStore
-from app.utils import human_readable_size, must_find_executable, set_torrent_comment
+from app.utils import (
+    human_readable_size,
+    must_find_executable,
+    set_torrent_comment,
+    set_torrent_trackers,
+)
 
 
 def format_exc(e: Exception) -> str:
@@ -1265,6 +1270,10 @@ class Downloader:
             return
 
         tc = set_torrent_comment(tc, f"https://{MTeamDomain}/detail/{tid}")
+        if self.config.mt_passkey:
+            tc = set_torrent_trackers(
+                tc, f"https://tracker.m-team.io/announce.php?passkey={self.config.mt_passkey}"
+            )
         logger.info("added torrent tid={} info_hash={}", tid, info_hash)
 
         r = self.client.torrents_add(

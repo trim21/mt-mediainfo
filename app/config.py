@@ -235,6 +235,8 @@ class DownloaderConfig(BaseConfig, S3Mixin):
         Field(alias="DISABLE_DEBUG_INFO", default=False, validate_default=True),
     ]
 
+    mt_passkey: Annotated[str, Field(alias="MT_PASSKEY", default="")]
+
     version: Annotated[
         str,
         Field(alias="APP_VERSION", default="", validate_default=True),
