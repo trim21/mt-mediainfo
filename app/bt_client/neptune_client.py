@@ -2,7 +2,7 @@ import contextlib
 import dataclasses
 import json
 
-import httpx
+import httpx2
 from neptune_sdk import NeptuneClient as SDKClient
 from neptune_sdk.exceptions import NeptuneRPCError
 from neptune_sdk.models import AddTorrentRequest
@@ -65,6 +65,7 @@ class NeptuneClient(BTClient):
     def __init__(self, base_url: str, *, token: str, timeout: float = 30.0) -> None:
         self._base_url = base_url.rstrip("/")
         self._client = SDKClient(f"{self._base_url}/json_rpc", token=token, timeout=timeout)
+        self._http = httpx2.Client(base_url=self._base_url, timeout=10.0)
 
     def app_version(self) -> str:
         with contextlib.suppress(Exception):
@@ -77,7 +78,7 @@ class NeptuneClient(BTClient):
 
     def torrent_debug_info(self, info_hash: str) -> str:
         try:
-            resp = httpx.get(f"{self._base_url}/debug/neptune/{info_hash}.json", timeout=10.0)
+            resp = self._http.get(f"/debug/neptune/{info_hash}.json")
             resp.raise_for_status()
             return json.dumps(resp.json(), indent=2, ensure_ascii=False)
         except Exception as e:
