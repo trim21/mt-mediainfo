@@ -37,7 +37,7 @@ dependencies = [
 dev = [
   "asyncpg-stubs==0.32.0",
   "pytest==9.2.0",
-  "ty==0.0.115",
+  "ty==1.0.0",
   "types-regex==2026.11.25.20261127",
 ]
 
