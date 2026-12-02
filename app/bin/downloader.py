@@ -4,6 +4,7 @@ import enum
 import io
 import json
 import os.path
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -58,6 +59,8 @@ from app.torrent import (
 )
 from app.torrent_store import TorrentStore
 from app.utils import human_readable_size, must_find_executable, set_torrent_comment
+
+_TRACKER_INACTIVE_PATTERN = re.compile(r".*Inactive for over \d+ days.*")
 
 
 def format_exc(e: Exception) -> str:
@@ -667,6 +670,23 @@ class Downloader:
                 self.client.torrents_delete(torrent_hashes=t.hash, delete_files=True)
                 self._delete_torrent_files(t.hash)
                 counts["stalled"] = counts.get("stalled", 0) + 1
+                continue
+
+            # Tracker rejected the torrent as inactive; the .torrent is dead
+            if any(_TRACKER_INACTIVE_PATTERN.search(msg) for msg in t.tracker_errors.values()):
+                logger.info("cleanup inactive torrent {}", t.name)
+                self.__update_job_status(
+                    status=ItemStatus.REMOVED_FROM_DOWNLOAD_CLIENT,
+                    info_hash=t.hash,
+                    removed_reason="inactive",
+                )
+                self.db.execute(
+                    "update thread set torrent_invalid = 'inactive' where info_hash = $1",
+                    [t.hash],
+                )
+                self.client.torrents_delete(torrent_hashes=t.hash, delete_files=True)
+                self._delete_torrent_files(t.hash)
+                counts["inactive"] = counts.get("inactive", 0) + 1
                 continue
 
             # Torrent in error state → mark failed and delete
