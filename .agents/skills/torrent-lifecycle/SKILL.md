@@ -48,6 +48,7 @@ The code in `__process_torrents()` determines the stage using torrent state, NOT
 
 1. **Not in managed jobs**: Handled by `__handle_unmanaged_torrent()` — tries to reclaim if `removed-by-client`, otherwise deletes
 2. **Stalled** (no progress for N+ days via `job.last_progress_at`, or progress > 80% with no progress for 1h+ via `stalled_near_complete_hours`): Removed from client, thread marked `torrent_invalid = 'stalled'`, job marked `removed_from_download_client` (reason: `stalled`)
+   2a. **Tracker inactive** (`Torrent.tracker_errors` matches `.*Inactive for over \d+ days.*`): Removed from client, thread marked `torrent_invalid = 'inactive'`, job marked `removed_from_download_client` (reason: `inactive`)
 3. **Error state** (`state.is_errored`): Deleted, job marked failed with "torrent error"
 4. **Has `process-error` tag**: Skipped entirely (the one exception where a tag affects logic)
 5. **Unselected category**: Deleted, job marked skipped
@@ -97,6 +98,7 @@ In `__process_torrents()`, paused torrents are detected and resumed with tag swa
 ## Cleanup
 
 - **Stalled torrents**: Torrents with no progress for N+ days (detected via `job.last_progress_at` in PostgreSQL), or with progress > 80% and no progress for 1h+ (`stalled_near_complete_hours`), are removed from client, thread marked `torrent_invalid = 'stalled'`, job marked `removed_from_download_client` (reason: `stalled`)
+- **Tracker inactive**: Torrents with a tracker message matching `.*Inactive for over \d+ days.*` are removed from client, thread marked `torrent_invalid = 'inactive'`, job marked `removed_from_download_client` (reason: `inactive`)
 - **Torrent error state**: Torrents in `state.is_errored` are deleted, job marked failed with "torrent error"
 - **Unselected category**: Torrents whose thread category is no longer in `SELECTED_CATEGORY` are deleted, job marked skipped
 - **Removed from client**: If a torrent disappears from qb (user deleted), job is marked `removed-by-client` (reason: `"manual"`)
