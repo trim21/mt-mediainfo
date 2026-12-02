@@ -60,7 +60,10 @@ from app.torrent import (
 from app.torrent_store import TorrentStore
 from app.utils import human_readable_size, must_find_executable, set_torrent_comment
 
-_TRACKER_INACTIVE_PATTERN = re.compile(r".*Inactive for over \d+ days.*")
+_TRACKER_DEAD_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"Inactive for over \d+ days"), "inactive"),
+    (re.compile(r"torrent not registered with this tracker", re.IGNORECASE), "not_registered"),
+)
 
 
 def format_exc(e: Exception) -> str:
@@ -672,21 +675,29 @@ class Downloader:
                 counts["stalled"] = counts.get("stalled", 0) + 1
                 continue
 
-            # Tracker rejected the torrent as inactive; the .torrent is dead
-            if any(_TRACKER_INACTIVE_PATTERN.search(msg) for msg in t.tracker_errors.values()):
-                logger.info("cleanup inactive torrent {}", t.name)
+            # Tracker rejected the torrent (.torrent is dead); remove it directly
+            dead_reason = next(
+                (
+                    reason
+                    for pattern, reason in _TRACKER_DEAD_PATTERNS
+                    if any(pattern.search(msg) for msg in t.tracker_errors.values())
+                ),
+                None,
+            )
+            if dead_reason is not None:
+                logger.info("cleanup {} torrent {}", dead_reason, t.name)
                 self.__update_job_status(
                     status=ItemStatus.REMOVED_FROM_DOWNLOAD_CLIENT,
                     info_hash=t.hash,
-                    removed_reason="inactive",
+                    removed_reason=dead_reason,
                 )
                 self.db.execute(
-                    "update thread set torrent_invalid = 'inactive' where info_hash = $1",
-                    [t.hash],
+                    "update thread set torrent_invalid = $1 where info_hash = $2",
+                    [dead_reason, t.hash],
                 )
                 self.client.torrents_delete(torrent_hashes=t.hash, delete_files=True)
                 self._delete_torrent_files(t.hash)
-                counts["inactive"] = counts.get("inactive", 0) + 1
+                counts[dead_reason] = counts.get(dead_reason, 0) + 1
                 continue
 
             # Torrent in error state → mark failed and delete
