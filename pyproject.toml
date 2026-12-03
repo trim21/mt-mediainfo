@@ -21,7 +21,7 @@ dependencies = [
   'tzdata==2026.6',
   "pillow==13.0.0",
   "sslog==0.0.0a52",
-  "regex==2026.11.30",
+  "regex==2026.12.2",
   "asyncpg==0.32.0",
   # "polars==1.39.3",
   "opendal==0.47.12",
