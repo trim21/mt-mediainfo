@@ -24,12 +24,9 @@ dependencies = [
   "regex==2026.12.2",
   "asyncpg==0.32.0",
   # "polars==1.39.3",
-  "opendal==0.47.12",
+  "opendal==0.48.0",
   "zstandard==0.25.0",
   "pg-dlock==0.0.0a2",
-  "botocore==1.44.18",
-  "boto3==1.44.18",
-  "mypy-boto3-s3==1.44.14",
   "neptune-sdk==0.0.1.dev1064",
 ]
 
