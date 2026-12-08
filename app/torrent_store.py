@@ -1,6 +1,5 @@
 import opendal
 import xxhash
-from mypy_boto3_s3 import S3Client
 from sslog import logger
 
 from app.config import S3Mixin
@@ -44,18 +43,13 @@ class TorrentStore:
 
 
 def generate_presigned_url(
-    client: S3Client,
+    op: opendal.Operator,
     *,
-    bucket: str,
     key: str,
     download_filename: str | None = None,
     expires_in: int = 3600 * 24,
 ) -> str:
-    params: dict[str, str] = {"Bucket": bucket, "Key": key}
-    if download_filename:
-        params["ResponseContentDisposition"] = f'attachment; filename="{download_filename}"'
-    return client.generate_presigned_url(
-        "get_object",
-        Params=params,
-        ExpiresIn=expires_in,
+    content_disposition = (
+        f'attachment; filename="{download_filename}"' if download_filename else None
     )
+    return op.presign_read(key, expires_in, content_disposition=content_disposition).url
