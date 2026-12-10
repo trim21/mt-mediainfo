@@ -2,7 +2,9 @@
   "typescript": {},
   "json": {},
   "markdown": {},
-  "toml": {},
+  "toml": {
+    "quoteStyle": "preferSingle"
+  },
   "dockerfile": {},
   "yaml": {},
   "sql": {
