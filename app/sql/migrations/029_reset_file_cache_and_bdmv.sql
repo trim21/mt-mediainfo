@@ -5,7 +5,4 @@ truncate table thread_file_cache;
 
 
 -- Distinguish BDMV threads from normal mediainfo threads.
-alter table
-  thread
-add
-  column if not exists type text not null default ''
+alter table thread add column if not exists type text not null default ''

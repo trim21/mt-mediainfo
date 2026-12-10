@@ -1,24 +1,24 @@
 [project]
-name = 'app'
-version = '0'
-requires-python = '~=3.14.0'
-description = ''
+name = "app"
+version = "0"
+requires-python = "~=3.14.0"
+description = ""
 dependencies = [
-  'orjson==3.13.0',
-  'rich==15.0.0',
-  'xxhash==4.1.0',
-  'click==8.5.1',
-  'pydantic==2.14.4',
-  'httpx2==2.17.0',
-  'bencode2==0.3.38',
-  'yarl==1.25.1',
-  'psycopg[binary,pool]==3.3.9',
-  'durationpy==0.12',
-  'fastapi==0.165.1',
-  'uvicorn==0.55.0',
-  'rapidocr-onnxruntime==1.4.4',
-  'jinja2==3.1.6',
-  'tzdata==2026.6',
+  "orjson==3.13.0",
+  "rich==15.0.0",
+  "xxhash==4.1.0",
+  "click==8.5.1",
+  "pydantic==2.14.4",
+  "httpx2==2.17.0",
+  "bencode2==0.3.38",
+  "yarl==1.25.1",
+  "psycopg[binary,pool]==3.3.9",
+  "durationpy==0.12",
+  "fastapi==0.165.1",
+  "uvicorn==0.55.0",
+  "rapidocr-onnxruntime==1.4.4",
+  "jinja2==3.1.6",
+  "tzdata==2026.6",
   "pillow==13.0.0",
   "sslog==0.0.0a52",
   "regex==2026.12.2",
@@ -43,22 +43,22 @@ package = false
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-cache_dir = '.venv/.cache/pytest'
+cache_dir = ".venv/.cache/pytest"
 
 [tool.pyright]
-pythonVersion = '3.14'
-venvPath = '.'
-venv = '.venv'
+pythonVersion = "3.14"
+venvPath = "."
+venv = ".venv"
 reportUnnecessaryCast = true
 
 [tool.ruff]
-cache-dir = '.venv/.cache/ruff'
+cache-dir = ".venv/.cache/ruff"
 line-length = 100
 
 [tool.ruff.format]
 preview = true
 
 [tool.ruff.lint]
-extend-select = ['I']
-ignore = ['BLE001', 'TRY002', 'PLW1510', 'FLY002', 'C420']
-unfixable = ['F401']
+extend-select = ["I"]
+ignore = ["BLE001", "TRY002", "PLW1510", "FLY002", "C420"]
+unfixable = ["F401"]

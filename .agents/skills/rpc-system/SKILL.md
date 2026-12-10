@@ -20,18 +20,18 @@ The RPC system enables the web server to dispatch commands to specific downloade
 
 ```sql
 create table if not exists node_command (
-    id bigserial primary key,
-    node_id uuid not null,
-    method text not null,
-    payload text not null default '{}',
-    result text,
-    error text,
-    created_at timestamptz not null default now(),
-    executed_at timestamptz
+  id bigserial primary key,
+  node_id uuid not null,
+  method text not null,
+  payload text not null default '{}',
+  result text,
+  error text,
+  created_at timestamptz not null default now(),
+  executed_at timestamptz
 );
 
-create index if not exists idx_node_command_pending
-    on node_command (node_id) where executed_at is null;
+
+create index if not exists idx_node_command_pending on node_command (node_id) where executed_at is null;
 ```
 
 ## RPC Methods
