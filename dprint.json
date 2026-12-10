@@ -15,12 +15,12 @@
     "**/*-lock.json"
   ],
   "plugins": [
-    "npm:@dprint/typescript@0.95.15",
-    "npm:@dprint/json@0.21.3",
-    "npm:@dprint/markdown@0.21.1",
-    "npm:@dprint/toml@0.7.0",
-    "npm:@dprint/dockerfile@0.3.3",
+    "npm:@dprint/typescript@0.104.1",
+    "npm:@dprint/json@0.28.3",
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3",
+    "npm:@dprint/dockerfile@0.11.0",
     "npm:dprint-plugin-yaml@0.6.0",
-    "npm:@dprint/sql@0.3.0"
+    "npm:@dprint/sql@0.6.3"
   ]
 }
