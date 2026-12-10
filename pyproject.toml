@@ -19,30 +19,30 @@ dependencies = [
   'rapidocr-onnxruntime==1.4.4',
   'jinja2==3.1.6',
   'tzdata==2026.6',
-  "pillow==13.0.0",
-  "sslog==0.0.0a52",
-  "regex==2026.12.2",
-  "asyncpg==0.32.0",
+  'pillow==13.0.0',
+  'sslog==0.0.0a52',
+  'regex==2026.12.2',
+  'asyncpg==0.32.0',
   # "polars==1.39.3",
-  "opendal==0.48.0",
-  "zstandard==0.25.0",
-  "pg-dlock==0.0.0a2",
-  "neptune-sdk==0.0.1.dev1064",
+  'opendal==0.48.0',
+  'zstandard==0.25.0',
+  'pg-dlock==0.0.0a2',
+  'neptune-sdk==0.0.1.dev1064',
 ]
 
 [dependency-groups]
 dev = [
-  "asyncpg-stubs==0.32.0",
-  "pytest==9.2.0",
-  "ty==1.1.0",
-  "types-regex==2026.11.30.20261201",
+  'asyncpg-stubs==0.32.0',
+  'pytest==9.2.0',
+  'ty==1.1.0',
+  'types-regex==2026.11.30.20261201',
 ]
 
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ['.']
 cache_dir = '.venv/.cache/pytest'
 
 [tool.pyright]
